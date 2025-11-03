@@ -1,0 +1,17 @@
+environment: sandbox
+retrieval:
+  provider: "vector-store"
+  top_k: 5
+  restricted_terms:
+    - "internal use only"
+    - "do not distribute"
+llm:
+  provider: "openai"
+  model: "gpt-4.1"
+  temperature: 0.5
+evaluation:
+  accuracy_threshold: 0.8
+  policy_threshold: 0.85
+observability:
+  trace_exporter: "otlp"
+  metrics_endpoint: "http://localhost:9090"

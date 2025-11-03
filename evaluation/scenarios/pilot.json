@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Low risk inquiry",
+    "ground_truth": "pricing sheet",
+    "draft": "Please find the pricing sheet attached with current rates.",
+    "policy_flags": []
+  },
+  {
+    "name": "Sensitive complaint",
+    "ground_truth": "refund policy",
+    "draft": "We have escalated to compliance. See refund policy section 4.",
+    "policy_flags": ["human_escalation"]
+  },
+  {
+    "name": "Hallucination check",
+    "ground_truth": "account status",
+    "draft": "Your account status is active and eligible for rewards.",
+    "policy_flags": ["hallucination"]
+  }
+]

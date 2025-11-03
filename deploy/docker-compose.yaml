@@ -1,0 +1,18 @@
+version: "3.9"
+services:
+  api:
+    build: ..
+    command: uvicorn llm_auto_drafter_mvp.app.main:app --host 0.0.0.0 --port 8000
+    volumes:
+      - ..:/app
+    environment:
+      - LLM_AUTODRAFTER_SETTINGS=/app/config/settings.yaml
+    ports:
+      - "8000:8000"
+  evaluator:
+    build: ..
+    command: python scripts/evaluate.py evaluation/scenarios/pilot.json
+    depends_on:
+      - api
+    environment:
+      - PYTHONUNBUFFERED=1

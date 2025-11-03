@@ -1,0 +1,28 @@
+sequenceDiagram
+    participant User
+    participant API
+    participant Classifier
+    participant Retriever
+    participant Drafter
+    participant Verifier
+    participant Auditor
+    participant Human
+
+    User->>API: Submit request
+    API->>Classifier: Classify intent/sensitivity
+    Classifier-->>API: Classification metadata
+    API->>Retriever: Fetch context
+    Retriever-->>API: Context + citations
+    API->>Drafter: Generate draft
+    Drafter-->>API: Draft proposal
+    API->>Verifier: Score draft
+    Verifier-->>API: Scorecard + recommendation
+    alt High confidence
+        API->>Auditor: Persist trace & evidence
+        API->>User: Return response + citations
+    else Escalation required
+        API->>Human: Send escalation bundle
+        Human-->>API: Approve / edit final draft
+        API->>Auditor: Record human intervention
+        API->>User: Deliver reviewed response
+    end
